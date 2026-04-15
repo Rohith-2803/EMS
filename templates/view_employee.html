@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="glass-card" style="max-width: 600px;">
+    <h2>Employee Details</h2>
+    <div class="employee-details">
+        <div class="detail-item">
+            <span class="detail-label">Employee ID:</span>
+            <span class="detail-value">{{ employee.id }}</span>
+        </div>
+        <div class="detail-item">
+            <span class="detail-label">Name:</span>
+            <span class="detail-value">{{ employee.ename }}</span>
+        </div>
+        <div class="detail-item">
+            <span class="detail-label">Email:</span>
+            <span class="detail-value">{{ employee.email }}</span>
+        </div>
+        <div class="detail-item">
+            <span class="detail-label">Phone:</span>
+            <span class="detail-value">{{ employee.phone }}</span>
+        </div>
+        <div class="detail-item">
+            <span class="detail-label">Department:</span>
+            <span class="detail-value">{{ employee.department }}</span>
+        </div>
+        <div class="detail-item">
+            <span class="detail-label">Salary:</span>
+            <span class="detail-value">${{ employee.salary }}</span>
+        </div>
+    </div>
+    <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+        <a href="{{ url_for('update_employee', id=employee.id) }}" class="btn" style="background: var(--primary-color);">Edit Employee</a>
+        <a href="{{ url_for('dashboard') }}" class="btn" style="background: rgba(255, 255, 255, 0.1); border: 1px solid var(--glass-border);">Back to Dashboard</a>
+    </div>
+</div>
+
+<style>
+.employee-details {
+    display: grid;
+    gap: 1.2rem;
+    margin-top: 1rem;
+}
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.detail-label {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+.detail-value {
+    color: var(--text-main);
+    font-weight: 600;
+}
+</style>
+{% endblock %}

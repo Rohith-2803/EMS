@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-header">
+    <h2>Dashboard</h2>
+    <div class="header-actions">
+        <div class="search-wrapper">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="employeeSearch" placeholder="Search employees..." onkeyup="filterEmployees()">
+        </div>
+        <a href="{{ url_for('add_employee') }}" class="btn" style="width: auto; padding: 0.5rem 1.5rem;">+ Add Employee</a>
+    </div>
+</div>
+
+<script>
+function filterEmployees() {
+    const input = document.getElementById('employeeSearch');
+    const filter = input.value.toLowerCase();
+    const table = document.querySelector('.glass-table');
+    const tr = table.getElementsByTagName('tr');
+
+    for (let i = 1; i < tr.length; i++) {
+        const td = tr[i].getElementsByTagName('td')[1]; // Column index 1 is Employee Name
+        if (td) {
+            const txtValue = td.textContent || td.innerText;
+            if (txtValue.toLowerCase().indexOf(filter) > -1) {
+                tr[i].style.display = "";
+            } else {
+                tr[i].style.display = "none";
+            }
+        }
+    }
+}
+</script>
+
+<div class="table-container">
+    <table class="glass-table">
+        <thead>
+            <tr>
+                <th>eid</th>
+                <th>ename</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Department</th>
+                <th>Salary</th>
+                <th class="action-links">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for emp in employees %}
+            <tr>
+                <td>{{ emp.id }}</td>
+                <td>{{ emp.ename }}</td>
+                <td>{{ emp.email }}</td>
+                <td>{{ emp.phone }}</td>
+                <td>{{ emp.department }}</td>
+                <td>${{ emp.salary }}</td>
+                <td class="action-links">
+                    <div class="action-btn-group">
+                        <a href="{{ url_for('view_employee', id=emp.id) }}" class="btn-view" title="View">View</a>
+                        <a href="{{ url_for('update_employee', id=emp.id) }}" class="btn-update" title="Update">Update</a>
+                        <a href="{{ url_for('delete_employee', id=emp.id) }}" class="btn-delete" onclick="return confirm('Are you sure you want to delete this employee?');" title="Delete">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7" style="text-align: center; padding: 2rem; color: var(--text-muted);">No employees found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
